@@ -1,0 +1,26 @@
+Bilal — Frontend Developer
+
+Email: hello@example.com
+Location: Pakistan
+
+Summary
+- Modern UI engineering with premium motion and responsive layouts
+- Focus on accessibility, performance, and clean component systems
+
+Skills
+- HTML5, Tailwind CSS, JavaScript
+- UI systems, accessibility, SEO fundamentals
+
+Experience
+- Frontend Developer (2024 — Present)
+- UI Engineer (Freelance) (2022 — 2024)
+
+Projects
+- SaaS Landing
+- Dashboard UI
+- Portfolio v2
+
+Links
+- GitHub: https://github.com/
+- LinkedIn: https://www.linkedin.com/
+

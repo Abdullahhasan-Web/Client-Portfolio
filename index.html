@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Modern developer portfolio showcasing projects, skills, services, testimonials, and contact." />
+    <meta name="theme-color" content="#6366F1" />
+    <title>Bilal — Developer Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6366F1",
+              secondary: "#06B6D4",
+              accent: "#F59E0B",
+              lightbg: "#F8FAFC",
+              darkbg: "#0F172A",
+              lighttext: "#0F172A",
+              darktext: "#E2E8F0",
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="src/css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.min.js"></script>
+  </head>
+
+  <body class="min-h-full bg-grid">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div id="loadingOverlay" class="loading-overlay" aria-hidden="true">
+      <div class="grid gap-3 place-items-center">
+        <div class="spinner" aria-hidden="true"></div>
+        <p class="muted text-sm font-semibold">Loading portfolio…</p>
+      </div>
+    </div>
+
+    <header class="sticky top-0 z-50">
+      <nav class="glass mx-auto mt-4 w-[min(1100px,92%)] px-4 py-3">
+        <div class="flex items-center justify-between gap-3">
+          <a data-transition href="index.html" class="flex items-center gap-2 font-bold">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-2xl bg-[rgba(99,102,241,0.14)] border border-[rgba(99,102,241,0.25)]">B</span>
+            <span class="tracking-tight">Bilal.dev</span>
+          </a>
+
+          <div class="hidden lg:flex items-center gap-1">
+            <a data-transition data-page class="nav-link" href="index.html">Home</a>
+            <a data-transition data-page class="nav-link" href="src/Pages/about.html">About</a>
+            <a data-transition data-page class="nav-link" href="src/Pages/projects.html">Projects</a>
+            <a data-transition data-page class="nav-link" href="src/Pages/skills.html">Skills</a>
+            <a data-transition data-page class="nav-link" href="src/Pages/services.html">Services</a>
+            <a data-transition data-page class="nav-link" href="src/Pages/blog.html">Blog</a>
+            <a data-transition data-page class="nav-link" href="src/Pages/contact.html">Contact</a>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+              <span id="themeIcon" class="text-[color:var(--fg)]"></span>
+            </button>
+            <span id="themeLabel" class="hidden sm:block text-sm font-semibold muted">Light</span>
+
+            <button id="menuBtn" class="icon-btn lg:hidden" type="button" aria-label="Open menu" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div id="mobileBackdrop" class="hidden fixed inset-0 z-40 bg-black/40" aria-hidden="true"></div>
+      <aside
+        id="mobilePanel"
+        data-open="false"
+        class="fixed right-0 top-0 z-50 h-full w-[min(340px,85%)] translate-x-full transition-transform duration-200 glass rounded-none rounded-l-[22px] p-4 lg:hidden"
+        aria-label="Mobile navigation"
+      >
+        <div class="flex items-center justify-between">
+          <p class="font-bold">Menu</p>
+          <button class="icon-btn" type="button" aria-label="Close menu" onclick="document.getElementById('menuBtn').click()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div class="divider my-4"></div>
+        <div class="grid gap-2">
+          <a data-nav data-transition class="nav-link" href="index.html">Home</a>
+          <a data-nav data-transition class="nav-link" href="src/Pages/about.html">About</a>
+          <a data-nav data-transition class="nav-link" href="src/Pages/projects.html">Projects</a>
+          <a data-nav data-transition class="nav-link" href="src/Pages/skills.html">Skills</a>
+          <a data-nav data-transition class="nav-link" href="src/Pages/services.html">Services</a>
+          <a data-nav data-transition class="nav-link" href="src/Pages/blog.html">Blog</a>
+          <a data-nav data-transition class="nav-link" href="src/Pages/contact.html">Contact</a>
+        </div>
+      </aside>
+    </header>
+
+    <main id="main" class="mx-auto w-[min(1100px,92%)] pt-8 pb-16">
+      <!-- Hero -->
+      <section class="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center" data-reveal>
+        <div class="glass p-6 sm:p-8">
+          <div class="inline-flex items-center gap-2 badge">
+            <span class="h-2 w-2 rounded-full bg-[color:var(--secondary)]"></span>
+            <span class="font-semibold">Available for freelance</span>
+          </div>
+          <h1 class="mt-5 text-4xl sm:text-5xl font-extrabold leading-[1.05] tracking-tight">
+            Hi, I’m <span class="text-[color:var(--primary)]">Bilal</span> —
+            <span class="block">Frontend Developer</span>
+          </h1>
+          <p class="mt-4 text-lg muted max-w-[60ch]">
+            I build premium, fast, and accessible web experiences with modern UI, smooth motion, and clean engineering.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a class="btn btn-primary" href="src/Pages/contact.html" data-transition>
+              Hire Me
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="src/Bilal-Resume.txt" download>
+              Download Resume
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3v10m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M5 17v3h14v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="src/Pages/projects.html" data-transition>View Projects</a>
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-2">
+            <a class="icon-btn" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.68c-2.78.61-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.54 2.36 1.1 2.94.84.09-.65.35-1.1.63-1.35-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.8c.85 0 1.71.12 2.51.35 1.9-1.29 2.74-1.02 2.74-1.02.56 1.38.21 2.4.1 2.65.64.7 1.03 1.6 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86v2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+            <a class="icon-btn" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6.5 6.5A2.5 2.5 0 1 1 6.5 1.5a2.5 2.5 0 0 1 0 5Z" fill="currentColor" />
+                <path d="M2 22V8h4v14H2Z" fill="currentColor" />
+                <path d="M9 22V8h3.8v1.9h.05C13.4 8.9 14.8 7.8 17 7.8c4 0 5 2.6 5 6v8.2h-4V14.7c0-1.8 0-4.1-2.5-4.1s-2.9 1.9-2.9 4V22H9Z" fill="currentColor" />
+              </svg>
+            </a>
+            <a class="icon-btn" href="https://x.com/" target="_blank" rel="noreferrer" aria-label="X / Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M18.9 2H22l-6.8 7.8L23.2 22h-6.4l-5-6.5L6 22H2.8l7.2-8.3L1 2h6.6l4.5 6L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </a>
+            <a class="icon-btn" href="mailto:hello@example.com" aria-label="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="2" />
+                <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="glass p-6 sm:p-8" data-reveal>
+          <div class="flex items-center justify-between">
+            <p class="font-bold">Profile</p>
+            <span class="badge">Glass UI • Motion</span>
+          </div>
+          <div class="mt-5 grid place-items-center">
+            <div class="relative">
+              <div class="h-44 w-44 rounded-[28px] border border-[rgba(99,102,241,0.25)] bg-gradient-to-br from-[rgba(99,102,241,0.45)] via-[rgba(6,182,212,0.25)] to-[rgba(245,158,11,0.22)] shadow-[0_18px_60px_rgba(99,102,241,0.18)]"></div>
+              <div class="absolute inset-0 grid place-items-center">
+                <div class="h-36 w-36 rounded-[24px] bg-[rgba(255,255,255,0.45)] border border-[rgba(255,255,255,0.35)] grid place-items-center">
+                  <span class="text-4xl font-extrabold tracking-tight text-[color:var(--fg)]">B</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 grid gap-3">
+            <div class="flex items-center justify-between">
+              <span class="muted text-sm font-semibold">Location</span>
+              <span class="text-sm font-bold">Pakistan</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="muted text-sm font-semibold">Focus</span>
+              <span class="text-sm font-bold">UI Engineering</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="muted text-sm font-semibold">Stack</span>
+              <span class="text-sm font-bold">HTML • Tailwind • JS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Preview -->
+      <section class="mt-10 glass p-6 sm:p-8" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold">About</h2>
+            <p class="muted mt-1 max-w-[70ch]">A quick snapshot of my experience, education, and what I value when building products.</p>
+          </div>
+          <a class="btn btn-secondary" href="src/Pages/about.html" data-transition>Read full story</a>
+        </div>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          <div class="card p-5 hover:translate-y-[-2px] transition-transform">
+            <p class="font-bold">Product mindset</p>
+            <p class="muted mt-1 text-sm">Design + engineering, balanced for speed and quality.</p>
+          </div>
+          <div class="card p-5 hover:translate-y-[-2px] transition-transform">
+            <p class="font-bold">Clean UI systems</p>
+            <p class="muted mt-1 text-sm">Reusable components with shadcn-style polish.</p>
+          </div>
+          <div class="card p-5 hover:translate-y-[-2px] transition-transform">
+            <p class="font-bold">Motion & micro‑interactions</p>
+            <p class="muted mt-1 text-sm">Smooth transitions for a premium feel.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Preview -->
+      <section class="mt-10 grid gap-4 lg:grid-cols-2" data-reveal>
+        <div class="glass p-6 sm:p-8">
+          <h2 class="text-2xl font-extrabold">Skills</h2>
+          <p class="muted mt-1">Modern frontend + practical backend fundamentals.</p>
+          <div class="mt-6 grid gap-4">
+            <div>
+              <div class="flex items-center justify-between text-sm font-semibold">
+                <span>Frontend</span><span class="muted">92%</span>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-black/10 overflow-hidden">
+                <div class="h-2 w-[92%] rounded-full bg-gradient-to-r from-[color:var(--primary)] to-[color:var(--secondary)]"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-sm font-semibold">
+                <span>Backend</span><span class="muted">72%</span>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-black/10 overflow-hidden">
+                <div class="h-2 w-[72%] rounded-full bg-gradient-to-r from-[color:var(--secondary)] to-[color:var(--accent)]"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-sm font-semibold">
+                <span>Tools</span><span class="muted">85%</span>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-black/10 overflow-hidden">
+                <div class="h-2 w-[85%] rounded-full bg-gradient-to-r from-[color:var(--primary)] to-[color:var(--accent)]"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6">
+            <a class="btn btn-secondary" href="src/Pages/skills.html" data-transition>Explore all skills</a>
+          </div>
+        </div>
+
+        <div class="glass p-6 sm:p-8">
+          <h3 class="text-xl font-extrabold">Tech I use</h3>
+          <p class="muted mt-1">A focused stack for fast, maintainable builds.</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="badge">HTML5</span>
+            <span class="badge">Tailwind CSS</span>
+            <span class="badge">JavaScript</span>
+            <span class="badge">Accessibility</span>
+            <span class="badge">Performance</span>
+            <span class="badge">UI Systems</span>
+          </div>
+          <div class="mt-6 divider"></div>
+          <div class="mt-6 grid gap-3">
+            <p class="font-bold">What you’ll get</p>
+            <ul class="muted text-sm grid gap-2">
+              <li>• Premium glass UI + hover polish</li>
+              <li>• Smooth page/section motion</li>
+              <li>• Responsive layouts and clean spacing</li>
+              <li>• SEO + accessible markup</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Projects -->
+      <section class="mt-10 glass p-6 sm:p-8" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold">Featured Projects</h2>
+            <p class="muted mt-1">A few highlights with clean visuals, tags, and modern layouts.</p>
+          </div>
+          <a class="btn btn-secondary" href="src/Pages/projects.html" data-transition>See all</a>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <article class="card p-5 hover:translate-y-[-2px] transition-transform">
+            <div class="h-40 rounded-[16px] border border-[rgba(99,102,241,0.18)] bg-gradient-to-br from-[rgba(99,102,241,0.45)] to-[rgba(6,182,212,0.20)]"></div>
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <h3 class="text-lg font-extrabold">SaaS Landing</h3>
+              <div class="flex gap-2">
+                <a class="icon-btn w-10 h-10" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+                <a class="icon-btn w-10 h-10" href="#" target="_blank" rel="noreferrer" aria-label="Live demo">↗</a>
+              </div>
+            </div>
+            <p class="muted mt-2 text-sm">Premium hero, pricing, and motion sections with strong conversions.</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="badge">Tailwind</span><span class="badge">Motion</span><span class="badge">SEO</span>
+            </div>
+          </article>
+
+          <article class="card p-5 hover:translate-y-[-2px] transition-transform">
+            <div class="h-40 rounded-[16px] border border-[rgba(99,102,241,0.18)] bg-gradient-to-br from-[rgba(245,158,11,0.28)] to-[rgba(99,102,241,0.30)]"></div>
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <h3 class="text-lg font-extrabold">Dashboard UI</h3>
+              <div class="flex gap-2">
+                <a class="icon-btn w-10 h-10" href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+                <a class="icon-btn w-10 h-10" href="#" target="_blank" rel="noreferrer" aria-label="Live demo">↗</a>
+              </div>
+            </div>
+            <p class="muted mt-2 text-sm">Responsive analytics cards, filters, and modern table patterns.</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="badge">UI System</span><span class="badge">Charts</span><span class="badge">A11y</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Services Preview -->
+      <section class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4" data-reveal>
+        <div class="glass p-5 hover:translate-y-[-2px] transition-transform">
+          <p class="font-extrabold">Web Development</p>
+          <p class="muted mt-1 text-sm">Fast, modern, and maintainable builds.</p>
+        </div>
+        <div class="glass p-5 hover:translate-y-[-2px] transition-transform">
+          <p class="font-extrabold">UI/UX Design</p>
+          <p class="muted mt-1 text-sm">Clean layouts with premium spacing.</p>
+        </div>
+        <div class="glass p-5 hover:translate-y-[-2px] transition-transform">
+          <p class="font-extrabold">Responsive Design</p>
+          <p class="muted mt-1 text-sm">Mobile-first, pixel-perfect components.</p>
+        </div>
+        <div class="glass p-5 hover:translate-y-[-2px] transition-transform">
+          <p class="font-extrabold">Optimization</p>
+          <p class="muted mt-1 text-sm">Performance, SEO, and accessibility.</p>
+        </div>
+        <div class="md:col-span-2 lg:col-span-4">
+          <a class="btn btn-secondary" href="src/Pages/services.html" data-transition>Explore services</a>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="mt-10 glass p-6 sm:p-8" data-reveal data-testimonials>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold">Testimonials</h2>
+            <p class="muted mt-1">A small slider with real-world style feedback.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="icon-btn" type="button" data-prev aria-label="Previous testimonial">‹</button>
+            <button class="icon-btn" type="button" data-next aria-label="Next testimonial">›</button>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <div class="card p-6" data-slide>
+            <p class="text-lg font-semibold leading-relaxed">“Pixel-perfect work with great communication. The UI feels premium and fast.”</p>
+            <p class="muted mt-3 text-sm font-semibold">— Product Lead, Startup</p>
+          </div>
+          <div class="card p-6 hidden" data-slide>
+            <p class="text-lg font-semibold leading-relaxed">“Super clean Tailwind architecture. The animations are smooth and tasteful.”</p>
+            <p class="muted mt-3 text-sm font-semibold">— Founder, Agency</p>
+          </div>
+          <div class="card p-6 hidden" data-slide>
+            <p class="text-lg font-semibold leading-relaxed">“Fast turnaround, excellent responsiveness, and strong attention to accessibility.”</p>
+            <p class="muted mt-3 text-sm font-semibold">— Engineering Manager</p>
+          </div>
+          <div class="mt-4 flex gap-2" data-dots aria-label="Testimonial navigation"></div>
+        </div>
+      </section>
+
+      <!-- Blog Preview -->
+      <section class="mt-10 glass p-6 sm:p-8" data-reveal>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold">Blog</h2>
+            <p class="muted mt-1">Short, helpful posts about UI, performance, and modern frontend.</p>
+          </div>
+          <a class="btn btn-secondary" href="src/Pages/blog.html" data-transition>Read more</a>
+        </div>
+
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <article class="card p-5 hover:translate-y-[-2px] transition-transform">
+            <div class="h-28 rounded-[14px] border border-[rgba(99,102,241,0.18)] bg-gradient-to-br from-[rgba(99,102,241,0.35)] to-[rgba(6,182,212,0.18)]"></div>
+            <p class="muted mt-3 text-xs font-bold">Mar 10, 2026</p>
+            <h3 class="mt-1 font-extrabold">Designing premium glass UI</h3>
+            <p class="muted mt-2 text-sm">A practical guide to tasteful glassmorphism and readability.</p>
+            <a class="btn btn-ghost mt-4 w-full" href="src/Pages/blog.html" data-transition>Read more</a>
+          </article>
+          <article class="card p-5 hover:translate-y-[-2px] transition-transform">
+            <div class="h-28 rounded-[14px] border border-[rgba(99,102,241,0.18)] bg-gradient-to-br from-[rgba(245,158,11,0.26)] to-[rgba(99,102,241,0.22)]"></div>
+            <p class="muted mt-3 text-xs font-bold">Mar 08, 2026</p>
+            <h3 class="mt-1 font-extrabold">Motion that feels expensive</h3>
+            <p class="muted mt-2 text-sm">Timing, easing, and micro-interactions that don’t distract.</p>
+            <a class="btn btn-ghost mt-4 w-full" href="src/Pages/blog.html" data-transition>Read more</a>
+          </article>
+          <article class="card p-5 hover:translate-y-[-2px] transition-transform">
+            <div class="h-28 rounded-[14px] border border-[rgba(99,102,241,0.18)] bg-gradient-to-br from-[rgba(6,182,212,0.25)] to-[rgba(245,158,11,0.18)]"></div>
+            <p class="muted mt-3 text-xs font-bold">Mar 01, 2026</p>
+            <h3 class="mt-1 font-extrabold">Tailwind system patterns</h3>
+            <p class="muted mt-2 text-sm">How to keep utilities readable and scalable across pages.</p>
+            <a class="btn btn-ghost mt-4 w-full" href="src/Pages/blog.html" data-transition>Read more</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact CTA -->
+      <section class="mt-10 glass p-6 sm:p-8" data-reveal>
+        <div class="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] items-center">
+          <div>
+            <h2 class="text-2xl font-extrabold">Let’s build something modern.</h2>
+            <p class="muted mt-2 max-w-[70ch]">Want a premium portfolio, landing page, or product UI? I can help you design and ship a fast, responsive site with polish.</p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a class="btn btn-primary" href="src/Pages/contact.html" data-transition>Contact me</a>
+              <a class="btn btn-secondary" href="src/Pages/services.html" data-transition>See services</a>
+            </div>
+          </div>
+          <div class="card p-6">
+            <p class="font-extrabold">Quick facts</p>
+            <div class="mt-4 grid gap-3 text-sm">
+              <div class="flex items-center justify-between"><span class="muted font-semibold">Typical delivery</span><span class="font-bold">3–10 days</span></div>
+              <div class="flex items-center justify-between"><span class="muted font-semibold">Design style</span><span class="font-bold">Minimal + Premium</span></div>
+              <div class="flex items-center justify-between"><span class="muted font-semibold">Focus</span><span class="font-bold">UI + Performance</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mx-auto w-[min(1100px,92%)] pb-10">
+      <div class="divider mb-6"></div>
+      <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+        <p class="muted text-sm font-semibold">© <span id="year"></span> Bilal. Built with HTML, Tailwind & JS.</p>
+        <div class="flex gap-2">
+          <a class="btn btn-ghost" href="src/Pages/contact.html" data-transition>Hire Me</a>
+          <a class="btn btn-secondary" href="src/Pages/projects.html" data-transition>Projects</a>
+        </div>
+      </div>
+    </footer>
+
+    <button id="backToTop" class="btn btn-primary" type="button" aria-label="Back to top">
+      ↑ Top
+    </button>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="src/javascript/script.js"></script>
+  </body>
+</html>
+
